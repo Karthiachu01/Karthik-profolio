@@ -221,7 +221,7 @@ export default function AboutPage() {
                 Hi, I'm <span>{PROFILE.name}</span>
               </h2>
               <div className="about-role-line">
-                <strong>{PROFILE.resumeRole}</strong>
+                <strong>{PROFILE.role}</strong>
                 <span className="sep">|</span>
                 <span>Building Web Solutions</span>
               </div>
