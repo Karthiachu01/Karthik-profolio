@@ -294,7 +294,7 @@ export default function HomePage() {
         );
       });
 
-      // Scroll-driven skills emerging from Laptop / Monitor / Database
+      // Scroll-driven skills emerging from Laptop / Monitor / Database across desktop & mobile
       const getLayoutCenterIn = (el, ancestor) => {
         let x = el.offsetWidth / 2;
         let y = el.offsetHeight / 2;
@@ -308,105 +308,74 @@ export default function HomePage() {
         return { x, y };
       };
 
-      const mm = gsap.matchMedia();
+      const isNarrowViewport = () => window.innerWidth <= 760;
 
-      mm.add('(min-width: 761px)', () => {
-        root.querySelectorAll('.skill-stage').forEach((stage) => {
-          const devCol = stage.querySelector('.stage-device-col');
-          const devInner = stage.querySelector('.stage-device-inner');
-          const pills = stage.querySelectorAll('.stage-pills .pill-slot');
-          const stageHead = stage.querySelector('.stage-head');
-          if (!devCol || !devInner || !pills.length) return;
+      root.querySelectorAll('.skill-stage').forEach((stage) => {
+        const devCol = stage.querySelector('.stage-device-col');
+        const devInner = stage.querySelector('.stage-device-inner');
+        const pills = stage.querySelectorAll('.stage-pills .pill-slot');
+        const stageHead = stage.querySelector('.stage-head');
+        if (!devCol || !devInner || !pills.length) return;
 
-          const isReversed = stage.classList.contains('is-reversed');
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: stage,
-              start: 'top 90%',
-              end: 'top 42%',
-              scrub: 0.8,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          tl.fromTo(
-            devInner,
-            { x: isReversed ? 60 : -60, scale: 0.84, opacity: 0 },
-            { x: 0, scale: 1, opacity: 1, duration: 0.45, ease: 'power3.out' },
-            0
-          );
-
-          if (stageHead) {
-            tl.fromTo(
-              stageHead,
-              { y: 24, opacity: 0 },
-              { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' },
-              0.12
-            );
-          }
-
-          tl.fromTo(
-            pills,
-            {
-              x: (_, target) => {
-                const dc = getLayoutCenterIn(devCol, stage);
-                const pc = getLayoutCenterIn(target, stage);
-                return dc.x - pc.x;
-              },
-              y: (_, target) => {
-                const dc = getLayoutCenterIn(devCol, stage);
-                const pc = getLayoutCenterIn(target, stage);
-                return dc.y - devCol.offsetHeight * 0.08 - pc.y;
-              },
-              scale: 0.14,
-              opacity: 0,
-            },
-            {
-              x: 0,
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 0.65,
-              stagger: 0.07,
-              ease: 'back.out(1.25)',
-            },
-            0.18
-          );
+        const isReversed = stage.classList.contains('is-reversed');
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: stage,
+            start: () => (isNarrowViewport() ? 'top 92%' : 'top 90%'),
+            end: () => (isNarrowViewport() ? 'center 52%' : 'top 42%'),
+            scrub: 0.8,
+            invalidateOnRefresh: true,
+          },
         });
-      });
 
-      mm.add('(max-width: 760px)', () => {
-        root.querySelectorAll('.skill-stage').forEach((stage) => {
-          const devInner = stage.querySelector('.stage-device-inner');
-          const pills = stage.querySelectorAll('.stage-pills .pill-slot');
-          const stageHead = stage.querySelector('.stage-head');
-          if (!devInner || !pills.length) return;
+        tl.fromTo(
+          devInner,
+          {
+            x: () => (isNarrowViewport() ? 0 : isReversed ? 60 : -60),
+            y: () => (isNarrowViewport() ? 28 : 0),
+            scale: 0.84,
+            opacity: 0,
+          },
+          { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.45, ease: 'power3.out' },
+          0
+        );
 
-          gsap.set(devInner, { y: 24, scale: 0.92, opacity: 0 });
-          if (stageHead) gsap.set(stageHead, { y: 18, opacity: 0 });
-          gsap.set(pills, { y: 18, scale: 0.88, opacity: 0 });
+        if (stageHead) {
+          tl.fromTo(
+            stageHead,
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' },
+            0.12
+          );
+        }
 
-          observeOnce(stage, () => {
-            const tl = gsap.timeline();
-            tl.to(devInner, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: 'power3.out', clearProps: 'transform' }, 0);
-            if (stageHead) {
-              tl.to(stageHead, { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out', clearProps: 'transform' }, 0.08);
-            }
-            tl.to(
-              pills,
-              {
-                y: 0,
-                scale: 1,
-                opacity: 1,
-                duration: 0.45,
-                stagger: 0.04,
-                ease: 'back.out(1.2)',
-                clearProps: 'transform',
-              },
-              0.14
-            );
-          });
-        });
+        tl.fromTo(
+          pills,
+          {
+            x: (_, target) => {
+              const dc = getLayoutCenterIn(devCol, stage);
+              const pc = getLayoutCenterIn(target, stage);
+              return dc.x - pc.x;
+            },
+            y: (_, target) => {
+              const dc = getLayoutCenterIn(devCol, stage);
+              const pc = getLayoutCenterIn(target, stage);
+              return dc.y - devCol.offsetHeight * 0.08 - pc.y;
+            },
+            scale: 0.14,
+            opacity: 0,
+          },
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.07,
+            ease: 'back.out(1.25)',
+          },
+          0.18
+        );
       });
     }, root);
 
@@ -415,7 +384,7 @@ export default function HomePage() {
     window.addEventListener('load', onLoadRefresh, { once: true });
     cleanups.push(() => window.removeEventListener('load', onLoadRefresh));
 
-    // Smooth scroll-driven fly animation: Hero avatar -> About portrait slot (desktop side-by-side layout)
+    // Smooth scroll-driven fly animation: Hero avatar -> About portrait slot (desktop & mobile)
     let flyTrigger = null;
     let flyTickerFn = null;
     const heroAvEl = heroAvatarRef.current;
@@ -428,19 +397,7 @@ export default function HomePage() {
       let currentP = 0;
       let lastState = 'hero';
 
-      const isDesktopFly = () => window.innerWidth > 900;
-
       const syncFlyPose = (p) => {
-        if (!isDesktopFly()) {
-          if (lastState !== 'mobile') {
-            lastState = 'mobile';
-            flyEl.style.opacity = '0';
-            heroAvEl.style.opacity = '1';
-            aboutImgEl.style.opacity = '1';
-          }
-          return;
-        }
-
         if (p <= 0.002) {
           if (lastState !== 'hero') {
             lastState = 'hero';
@@ -511,9 +468,9 @@ export default function HomePage() {
 
       flyTrigger = ScrollTrigger.create({
         trigger: root.querySelector('.hero'),
-        start: 'top+=12 top',
+        start: () => (window.innerWidth <= 900 ? 'top+=140 top' : 'top+=12 top'),
         endTrigger: aboutSlotEl,
-        end: 'center 52%',
+        end: () => (window.innerWidth <= 900 ? 'center 58%' : 'center 52%'),
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           targetP = self.progress;
@@ -521,6 +478,7 @@ export default function HomePage() {
       });
 
       const onFlyResize = () => {
+        ScrollTrigger.refresh();
         syncFlyPose(currentP);
       };
       window.addEventListener('resize', onFlyResize, { passive: true });
@@ -531,10 +489,6 @@ export default function HomePage() {
       syncFlyPose(currentP);
 
       flyTickerFn = () => {
-        if (!isDesktopFly()) {
-          if (lastState !== 'mobile') syncFlyPose(currentP);
-          return;
-        }
         const diff = targetP - currentP;
         if (Math.abs(diff) > 0.0006) {
           currentP += diff * 0.16;
