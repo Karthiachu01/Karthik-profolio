@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { EMAILJS_CONFIG, PROFILE } from '../data/portfolioData';
+import { EMAILJS_CONFIG, PERSON_SCHEMA, PROFILE, SERVICE_SCHEMA, SITE_URL } from '../data/portfolioData';
 import {
   ArrowRightIcon,
   GitHubIcon,
@@ -14,9 +14,20 @@ import {
   ShieldCheckIcon,
   WhatsAppIcon,
 } from '../components/Icons';
+import SeoHead from '../components/SeoHead';
 import '../styles/contact.css';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const CONTACT_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact Karthik S — Web Developer in Coimbatore',
+  url: `${SITE_URL}/contact`,
+  description:
+    'Contact Karthik S for website development in Coimbatore, custom web applications in Tamil Nadu, freelance work, or Full Stack Developer hiring.',
+  mainEntity: [PERSON_SCHEMA, SERVICE_SCHEMA],
+};
 
 const INITIAL_FORM = {
   from_name: '',
@@ -57,7 +68,6 @@ export default function ContactPage() {
   const [phoneModal, setPhoneModal] = useState({ stage: 'idle', senderName: '' });
 
   useEffect(() => {
-    document.title = 'Contact — Karthik S · Full Stack Developer';
     if (EMAILJS_CONFIG.publicKey && EMAILJS_CONFIG.publicKey !== 'YOUR_PUBLIC_KEY') {
       emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
     }
@@ -306,6 +316,13 @@ export default function ContactPage() {
 
   return (
     <main ref={pageRef} className="page-contact">
+      <SeoHead
+        title="Contact & Request a Quote — Freelance Web Developer Coimbatore | Karthik S"
+        description="Hire or request a website development quote from Karthik S in Coimbatore, Tamil Nadu. Reach out via email, phone, WhatsApp, or the direct enquiry form."
+        keywords="Freelance Web Developer Coimbatore, Website Development in Coimbatore, Hire Full Stack Developer, Web Application Development Coimbatore, Contact Karthik S"
+        path="/contact"
+        schema={CONTACT_SCHEMA}
+      />
       <section className="page-hero" id="top">
         <div className="container">
           <div className="page-hero-inner">

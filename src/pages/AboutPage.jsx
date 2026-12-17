@@ -5,10 +5,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   JOURNEY_EDUCATION,
   JOURNEY_EXPERIENCE,
+  PERSON_SCHEMA,
   PROFILE,
   QUICK_FACTS,
 } from '../data/portfolioData';
 import { ArrowRightIcon } from '../components/Icons';
+import SeoHead from '../components/SeoHead';
 import '../styles/about.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -17,7 +19,6 @@ export default function AboutPage() {
   const pageRef = useRef(null);
 
   useEffect(() => {
-    document.title = 'About — Karthik S · Full Stack Developer';
     const root = pageRef.current;
     if (!root) return;
 
@@ -163,6 +164,13 @@ export default function AboutPage() {
 
   return (
     <main ref={pageRef} className="page-about">
+      <SeoHead
+        title="About Karthik S — Full Stack & Python Developer in Coimbatore"
+        description="Learn about Karthik S, a B.E. Computer Science graduate from Anna University and Full Stack Developer in Coimbatore experienced in React, Python, PHP, Node.js, and MySQL."
+        keywords="Karthik S, Web Developer in Coimbatore, Full Stack Developer Coimbatore, Python Developer Tamil Nadu, React Developer India"
+        path="/about"
+        schema={PERSON_SCHEMA}
+      />
       <section className="page-hero" id="top">
         <div className="container">
           <div className="page-hero-inner">
@@ -191,7 +199,8 @@ export default function AboutPage() {
                   <img
                     className="page-hero-fullbody"
                     src={PROFILE.aboutHeroAvatar}
-                    alt={`${PROFILE.name} casual hoodie portrait`}
+                    alt="Karthik S — Full Stack Developer in Coimbatore casual portrait"
+                    fetchPriority="high"
                     decoding="async"
                   />
                 </div>
@@ -322,12 +331,12 @@ export default function AboutPage() {
             Have a project in mind, or want to explore how we can work together? Reach out — I'd love to hear about it.
           </p>
           <div className="cta-actions">
-            <Link to="/#contact" className="btn btn-primary">
-              Start a conversation
+            <Link to="/contact" className="btn btn-primary">
+              Request a Quote
               <ArrowRightIcon />
             </Link>
             <Link to="/projects" className="btn btn-ghost">
-              See My Work
+              Explore Projects &amp; Case Studies
             </Link>
           </div>
         </div>

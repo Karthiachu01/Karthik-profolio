@@ -2,8 +2,8 @@ import { PROFILE } from '../data/portfolioData';
 
 export default function PrintResume() {
   return (
-    <div id="resume-doc">
-      <h1>{PROFILE.name}</h1>
+    <div id="resume-doc" aria-hidden="true">
+      <div className="r-name">{PROFILE.name}</div>
       <div className="r-role">{PROFILE.resumeRole}</div>
       <div className="r-contact">
         <span>Phone: {PROFILE.phoneDisplay}</span>
@@ -12,19 +12,20 @@ export default function PrintResume() {
         <span>LinkedIn: {PROFILE.linkedinLabel}</span>
       </div>
 
-      <h2>Career Objective</h2>
+      <div className="r-section">Career Objective</div>
       <p>
         A driven Computer Science graduate seeking to leverage hands-on expertise in Python Full Stack Development, RPA,
         and cloud technologies within a forward-thinking organization.
       </p>
 
-      <h2>Skills</h2>
+      <div className="r-section">Skills</div>
       <p>
-        Python, HTML5, CSS3, JavaScript, Bootstrap, MySQL, UiPath Studio, VS Code, GitHub, Firebase, Cloud Firestore,
-        RPA Automation, Full Stack Development, MS Word, MS PowerPoint
+        Python, JavaScript, PHP, HTML5, CSS3, React.js, Bootstrap, Node.js, REST APIs, MySQL, Firebase, Cloud
+        Firestore, NumPy, Pandas, Matplotlib, Seaborn, VS Code, PyCharm, GitHub, hPanel, cPanel, AI Development
+        Tools (ChatGPT, Claude AI, Google Gemini, GitHub Copilot)
       </p>
 
-      <h2>Work Experience</h2>
+      <div className="r-section">Work Experience</div>
       <div className="r-job-head">
         <span>Software Developer — Techvolt Software Pvt. Ltd.</span>
         <span>Internship</span>
@@ -37,7 +38,7 @@ export default function PrintResume() {
         <li>Debugged and optimized code, achieving measurable improvements in application performance.</li>
       </ul>
 
-      <h2>Projects</h2>
+      <div className="r-section">Projects</div>
       <div className="r-proj-title">Grocery Store Inventory &amp; Employee Tracking System</div>
       <div className="r-proj-stack">Python, HTML, CSS, JavaScript, Bootstrap, MySQL</div>
       <p>
@@ -53,7 +54,7 @@ export default function PrintResume() {
       <div className="r-proj-stack">HTML, CSS, JavaScript, Bootstrap</div>
       <p>Fully responsive dynamic website built with modern UI/UX principles ensuring cross-device compatibility.</p>
 
-      <h2>Education</h2>
+      <div className="r-section">Education</div>
       <div className="r-edu">
         <div className="r-edu-degree">B.E. — Computer Science &amp; Engineering</div>
         <div className="r-edu-school">Arunachala Hitech Engineering College, Marthandam (Anna University, Chennai)</div>
@@ -67,7 +68,7 @@ export default function PrintResume() {
         <div className="r-edu-school">Government Higher Secondary School, Palukal</div>
       </div>
 
-      <h2>Certifications</h2>
+      <div className="r-section">Certifications</div>
       <ul>
         <li>Diploma of Completion — Robotic Process Automation (UiPath / Naan Mudhalvan)</li>
         <li>AWS Solutions Architecture Virtual Experience (Amazon Web Services / Forage)</li>
@@ -76,7 +77,7 @@ export default function PrintResume() {
         <li>Full Stack Development Course (NoviTech R&amp;D Pvt. Ltd.)</li>
       </ul>
 
-      <h2>Strengths</h2>
+      <div className="r-section">Strengths</div>
       <p>Quick Learner, Adaptable, Problem Solver, Team Player, Communication</p>
     </div>
   );

@@ -268,7 +268,7 @@ const EDUCATION_LOGOS = {
 export function EducationIcon({ name }) {
   const src = EDUCATION_LOGOS[name];
   if (!src) return null;
-  return <img src={src} alt="" loading="lazy" decoding="async" />;
+  return <img src={src} alt={`${name} icon`} loading="lazy" decoding="async" />;
 }
 
 export function ExternalLinkIcon() {
@@ -319,7 +319,7 @@ const TECH_LOGOS = {
 export function FocusTechIcon({ name }) {
   const src = TECH_LOGOS[name];
   if (!src) return null;
-  return <img src={src} alt="" loading="lazy" decoding="async" />;
+  return <img src={src} alt={`${name} icon`} loading="lazy" decoding="async" />;
 }
 
 const CERT_LOGOS = {
@@ -336,5 +336,5 @@ const CERT_LOGOS = {
 export function CertificationLogo({ brand }) {
   const src = CERT_LOGOS[brand];
   if (!src) return null;
-  return <img src={src} alt="" className="cert-logo-img" loading="lazy" decoding="async" />;
+  return <img src={src} alt={`${brand} logo`} className="cert-logo-img" loading="lazy" decoding="async" />;
 }

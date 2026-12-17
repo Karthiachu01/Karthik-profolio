@@ -2,19 +2,38 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CASE_STUDIES } from '../data/portfolioData';
+import { CASE_STUDIES, PERSON_SCHEMA, SITE_URL } from '../data/portfolioData';
 import { ArrowRightIcon } from '../components/Icons';
+import SeoHead from '../components/SeoHead';
 import VideoModal from '../components/VideoModal';
 import '../styles/projects.css';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const PROJECTS_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Web Development Projects & Case Studies — Karthik S',
+  url: `${SITE_URL}/projects`,
+  description:
+    'Portfolio projects and video demos by Karthik S: Full Stack inventory systems, cloud academic portals, e-commerce platforms, and responsive institutional websites.',
+  author: PERSON_SCHEMA,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: CASE_STUDIES.map((proj, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: proj.title,
+      description: proj.desc,
+    })),
+  },
+};
 
 export default function ProjectsPage() {
   const pageRef = useRef(null);
   const [activeProject, setActiveProject] = useState(null);
 
   useEffect(() => {
-    document.title = 'Projects — Karthik S · Full Stack Developer';
     const root = pageRef.current;
     if (!root) return;
 
@@ -148,6 +167,13 @@ export default function ProjectsPage() {
 
   return (
     <main ref={pageRef} className="page-projects">
+      <SeoHead
+        title="Projects & Case Studies — Web Developer in Coimbatore | Karthik S"
+        description="Explore completed web application development and website development case studies built with Python, React, JavaScript, PHP, MySQL, and Firebase."
+        keywords="Web Application Development Coimbatore, Website Development Tamil Nadu, Full Stack Developer Projects, React Developer Portfolio, Python Web Applications"
+        path="/projects"
+        schema={PROJECTS_SCHEMA}
+      />
       {/* ══════════════ PAGE HERO ══════════════ */}
       <section className="page-hero" id="top">
         <div className="container">
@@ -181,6 +207,9 @@ export default function ProjectsPage() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Completed works</span>
+            <h2 className="section-title">
+              Projects &amp; <em>case studies.</em>
+            </h2>
             <p className="section-sub">
               Preview frames from each build — click the arrow on any project to inspect its full details and watch the
               recorded demo.
@@ -193,7 +222,7 @@ export default function ProjectsPage() {
                 <img
                   className="case-shot-img"
                   src={proj.image}
-                  alt={proj.title}
+                  alt={`${proj.title} — ${proj.cat} web application preview`}
                   loading="lazy"
                   decoding="async"
                 />

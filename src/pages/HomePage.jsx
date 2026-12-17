@@ -3,14 +3,17 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  PROFILE,
-  HERO_CHIPS,
-  EDUCATION_LIST,
-  SKILL_CATEGORIES,
   CERTIFICATIONS,
+  EDUCATION_LIST,
+  HERO_CHIPS,
+  PERSON_SCHEMA,
+  PROFILE,
   SERVICES,
+  SERVICE_SCHEMA,
+  SKILL_CATEGORIES,
   STRENGTHS,
 } from '../data/portfolioData';
+import SeoHead from '../components/SeoHead';
 import {
   ArrowRightIcon,
   CertificationLogo,
@@ -147,7 +150,6 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    document.title = 'Karthik S — Full Stack Developer';
     if (!splashDone) return;
     const raf = requestAnimationFrame(() => {
       playHeroEntrance();
@@ -582,7 +584,14 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div ref={pageRef} className="page-home">
+    <main ref={pageRef} className="page-home">
+      <SeoHead
+        title="Karthik S — Full Stack Developer | Web Developer in Coimbatore"
+        description="Karthik S is a Full Stack Developer and Web Developer in Coimbatore, Tamil Nadu building websites, responsive React web applications, and Python/Node.js/PHP backends for clients and hiring teams."
+        keywords="Website Development in Coimbatore, Web Developer in Coimbatore, Website Development Tamil Nadu, Web Application Development Coimbatore, Freelance Web Developer Coimbatore, React Developer, Python Developer, Full Stack Developer, Backend Developer"
+        path="/"
+        schema={[PERSON_SCHEMA, SERVICE_SCHEMA]}
+      />
       <SplashScreen onComplete={handleSplashComplete} />
       <div className="hero-fly-avatar" ref={flyAvatarRef} aria-hidden="true">
         <div className="fly-layer fly-layer-head" ref={flyHeadRef}>
@@ -613,17 +622,17 @@ export default function HomePage() {
                 </span>
               </h1>
               <p className="hero-sub">
-                Hi, I'm <strong>{PROFILE.name}</strong> — I build scalable, secure and high-performance web
-                applications with Python, JavaScript, and modern cloud tooling. Focused on shipping products that
-                solve real problems.
+                Hi, I'm <strong>{PROFILE.name}</strong> — a <strong>Web Developer in Coimbatore</strong> building
+                professional websites, responsive web applications, and modern digital solutions across Tamil Nadu
+                using <strong>React, Python, PHP, Node.js</strong>, and modern web technologies.
               </p>
               <div className="hero-cta">
                 <Link to="/projects" className="btn btn-primary">
-                  View My Work
+                  View Projects &amp; Case Studies
                   <ArrowRightIcon />
                 </Link>
                 <Link to="/contact" className="btn btn-ghost">
-                  Get In Touch
+                  Request a Quote
                 </Link>
               </div>
             </div>
@@ -638,9 +647,13 @@ export default function HomePage() {
 
               <div className="hero-card" id="heroCard" ref={heroCardRef}>
                 <div className="hero-avatar" ref={heroAvatarRef}>
-                  <AvatarImage src={PROFILE.heroAvatar} alt={PROFILE.name} />
+                  <AvatarImage
+                    src={PROFILE.heroAvatar}
+                    alt="Karthik S — Web Developer in Coimbatore hero portrait"
+                    fetchPriority="high"
+                  />
                 </div>
-                <h3>{PROFILE.name}</h3>
+                <div className="hero-card-name">{PROFILE.name}</div>
                 <div className="role">{PROFILE.role}</div>
                 <div className="hero-socials">
                   <a href={PROFILE.phoneHref} className="social-btn" aria-label="Call" title="Call">
@@ -721,8 +734,12 @@ export default function HomePage() {
 
               <div className="about-actions" data-reveal>
                 <Link to="/contact" className="btn btn-primary">
-                  Let's Connect
+                  Request a Quote
                   <ArrowRightIcon />
+                </Link>
+                <Link to="/about" className="about-text-link">
+                  More About Me
+                  <ExternalLinkIcon />
                 </Link>
                 <Link to="/projects" className="about-text-link">
                   View My Projects
@@ -744,7 +761,7 @@ export default function HomePage() {
                   <img
                     className="about-fullbody-img"
                     src={PROFILE.fullBodyAvatar}
-                    alt={`${PROFILE.name} standing full body`}
+                    alt="Karthik S — Full Stack Developer in Coimbatore portrait"
                     decoding="async"
                   />
                 </div>
@@ -859,7 +876,8 @@ export default function HomePage() {
               <SplitWords parts={['Technical', <><em>arsenal</em>.</>]} />
             </h2>
             <p className="section-sub">
-              The tools, frameworks, and languages I use to design, build, and ship modern software.
+              Programming languages, frontend and backend frameworks, databases, developer tools, and AI productivity
+              workflows I use to build and ship software.
             </p>
           </div>
 
@@ -926,7 +944,7 @@ export default function HomePage() {
             </div>
 
             <div className="exp-card">
-              <div className="exp-role">Software Developer</div>
+              <h3 className="exp-role">Software Developer</h3>
               <div className="exp-company">Techvolt Software Pvt. Ltd. — Full Stack Developer</div>
               <ul className="exp-list">
                 <li>Developed and maintained scalable full-stack web-based applications across frontend and backend.</li>
@@ -986,13 +1004,13 @@ export default function HomePage() {
                 <img
                   className="service-bg"
                   src={srv.image}
-                  alt={srv.title}
+                  alt={`${srv.title} in Coimbatore, Tamil Nadu`}
                   loading="lazy"
                   decoding="async"
                 />
                 <div className="service-content">
                   <div className="service-title-row">
-                    <div className="service-title">{srv.title}</div>
+                    <h3 className="service-title">{srv.title}</h3>
                     <span className="service-arrow" aria-hidden="true">
                       <ArrowRightIcon />
                     </span>
@@ -1095,6 +1113,12 @@ export default function HomePage() {
                   </span>
                 ))}
               </div>
+              <div className="about-actions" style={{ marginTop: '14px' }}>
+                <Link to="/contact" className="btn btn-primary">
+                  Request a Quote
+                  <ArrowRightIcon />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -1102,6 +1126,6 @@ export default function HomePage() {
 
       <PrintResume />
       <ServiceActionModal service={selectedService} onClose={handleCloseServiceModal} />
-    </div>
+    </main>
   );
 }

@@ -1,3 +1,5 @@
+export const SITE_URL = 'https://karthik-profolio.vercel.app';
+
 export const PROFILE = {
   name: 'Karthik S',
   splashName: 'KARTHIK S',
@@ -22,6 +24,90 @@ export const PROFILE = {
   fullBodyAvatar: '/images/karthik-fullbody.webp',
   aboutHeroAvatar: '/images/karthik-about-hoodie.webp',
   aboutAvatar: '/images/karthi.webp',
+};
+
+export const PERSON_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Karthik S',
+  url: SITE_URL,
+  image: `${SITE_URL}/images/karthik.webp`,
+  jobTitle: 'Full Stack Developer & Web Developer',
+  description:
+    'Full Stack Developer and Web Developer in Coimbatore, Tamil Nadu specializing in React.js, Python, Node.js, PHP, MySQL, and Firebase web application development.',
+  email: 'mailto:karthik.tech92@gmail.com',
+  telephone: '+91-8590378371',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Coimbatore',
+    addressRegion: 'Tamil Nadu',
+    addressCountry: 'IN',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Anna University',
+  },
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Techvolt Software Pvt. Ltd.',
+  },
+  sameAs: [
+    'https://www.linkedin.com/in/karthiks-developer/',
+    'https://github.com/Karthiachu01',
+  ],
+  knowsAbout: [
+    'Python',
+    'JavaScript',
+    'PHP',
+    'HTML5',
+    'CSS3',
+    'React.js',
+    'Bootstrap',
+    'Node.js',
+    'REST APIs',
+    'MySQL',
+    'Firebase',
+    'Cloud Firestore',
+    'NumPy',
+    'Pandas',
+    'Website Development',
+    'Web Application Development',
+    'Backend Development',
+  ],
+};
+
+export const SERVICE_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Karthik S — Web & Full Stack Development Services',
+  url: SITE_URL,
+  image: `${SITE_URL}/images/karthik.webp`,
+  description:
+    'Website development, custom web application development, responsive React frontend development, and Python/Node.js/PHP backend development in Coimbatore and Tamil Nadu.',
+  telephone: '+91-8590378371',
+  email: 'mailto:karthik.tech92@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Coimbatore',
+    addressRegion: 'Tamil Nadu',
+    addressCountry: 'IN',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Coimbatore' },
+    { '@type': 'State', name: 'Tamil Nadu' },
+    { '@type': 'Country', name: 'India' },
+  ],
+  provider: {
+    '@type': 'Person',
+    name: 'Karthik S',
+  },
+  serviceType: [
+    'Website Development',
+    'Web Application Development',
+    'Frontend Development',
+    'Backend Development',
+    'Full Stack Development',
+  ],
 };
 
 export const NAV_LINKS = [
@@ -87,36 +173,36 @@ export const SKILL_CATEGORIES = [
   {
     num: '01',
     device: 'laptop-frontend',
-    title: 'Frontend Skills',
-    subtitle: 'Interactive & responsive user interfaces',
-    items: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Bootstrap'],
+    title: 'Programming Languages',
+    subtitle: 'Core languages for web, backend & scripting workflows',
+    items: ['Python', 'JavaScript', 'PHP', 'HTML5', 'CSS3'],
   },
   {
     num: '02',
     device: 'monitor-backend',
-    title: 'Backend Skills',
-    subtitle: 'Server-side logic, APIs & scalable architecture',
-    items: ['Python', 'Node.js', 'PHP', 'REST APIs'],
+    title: 'Frameworks, Frontend & Backend',
+    subtitle: 'Responsive UI frameworks, server-side runtime & REST APIs',
+    items: ['React.js', 'Bootstrap', 'Node.js', 'REST APIs'],
   },
   {
     num: '03',
     device: 'database',
-    title: 'Database Skills',
-    subtitle: 'Structured storage, queries & real-time sync',
+    title: 'Databases',
+    subtitle: 'Structured storage, SQL queries & real-time cloud sync',
     items: ['MySQL', 'Firebase', 'Cloud Firestore'],
   },
   {
     num: '04',
     device: 'laptop-tools',
-    title: 'Tools',
-    subtitle: 'Development environments, version control & automation',
+    title: 'Developer Tools & Hosting',
+    subtitle: 'Editors, version control, web hosting & productivity software',
     items: ['VS Code', 'PyCharm', 'Git & GitHub', 'hPanel', 'cPanel', 'MS Office'],
   },
   {
     num: '05',
     device: 'laptop-ml',
-    title: 'Data Science & ML Skills',
-    subtitle: 'Data analysis, visualization & predictive modeling',
+    title: 'Data Science & ML Libraries',
+    subtitle: 'Data analysis, visualization & predictive modeling workflows',
     items: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'ML Algorithms', 'Predictions'],
   },
 ];
@@ -158,24 +244,24 @@ export const CERTIFICATIONS = [
 
 export const SERVICES = [
   {
+    image: '/images/service-website.webp',
+    title: 'Website Development Services',
+    desc: 'SEO-ready business and institutional websites across Coimbatore & Tamil Nadu — responsive, fast, and easy to manage.',
+  },
+  {
     image: '/images/service-webapp.webp',
     title: 'Web Application Development',
-    desc: 'Full-featured web apps with dynamic UIs, user authentication, and real-time data — built to scale and perform under load.',
+    desc: 'Custom web applications including inventory, CRM, academic portals, and billing systems built with React, Python, PHP, and MySQL.',
   },
   {
     image: '/images/service-business-app.webp',
-    title: 'Business App Development',
-    desc: 'Custom business tools — inventory systems, employee trackers, billing dashboards, and analytics panels tailored to your workflow.',
-  },
-  {
-    image: '/images/service-website.webp',
-    title: 'Business Website Development',
-    desc: 'Modern, responsive multi-page websites — SEO-optimised with contact forms, galleries, and mobile-friendly navigation.',
+    title: 'Frontend Development',
+    desc: 'Clean, mobile-friendly user interfaces crafted with React.js, JavaScript, HTML5, CSS3, and Bootstrap for smooth everyday workflows.',
   },
   {
     image: '/images/service-backend.webp',
     title: 'Backend Development',
-    desc: 'Robust server-side logic, REST APIs, and authentication systems powering the core of your web application.',
+    desc: 'Reliable Python, Node.js, and PHP server architecture, REST APIs, authentication, and MySQL/Firebase database integration.',
   },
 ];
 

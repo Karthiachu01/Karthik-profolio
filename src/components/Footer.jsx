@@ -1,4 +1,5 @@
-import { PROFILE } from '../data/portfolioData';
+import { Link } from 'react-router-dom';
+import { NAV_LINKS, PROFILE } from '../data/portfolioData';
 import { useLenis } from '../context/LenisContext';
 
 export default function Footer() {
@@ -16,8 +17,17 @@ export default function Footer() {
       <div className="container">
         <div className="foot-inner">
           <div>
-            © 2025 · Designed &amp; built by <strong>{PROFILE.name}</strong>
+            © 2025 · Designed &amp; built by <strong>{PROFILE.name}</strong> · Coimbatore, Tamil Nadu
           </div>
+
+          <nav className="foot-nav" aria-label="Footer navigation">
+            {NAV_LINKS.map((item) => (
+              <Link key={item.to} to={item.to}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
           <a href="#top" className="to-top" onClick={handleBackToTop}>
             ↑ Back to top
           </a>

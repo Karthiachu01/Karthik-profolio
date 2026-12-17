@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FallbackUserIcon } from './Icons';
 
-export default function AvatarImage({ src, alt }) {
+export default function AvatarImage({ src, alt, ...imgProps }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
@@ -12,5 +12,5 @@ export default function AvatarImage({ src, alt }) {
     );
   }
 
-  return <img src={src} alt={alt} onError={() => setFailed(true)} />;
+  return <img src={src} alt={alt} onError={() => setFailed(true)} {...imgProps} />;
 }

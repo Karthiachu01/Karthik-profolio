@@ -659,6 +659,23 @@ footer {
   font-weight: 500;
 }
 
+.foot-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.foot-nav a {
+  color: var(--ink-soft);
+  transition: color .25s ease;
+}
+
+.foot-nav a:hover {
+  color: var(--red);
+}
+
 .to-top {
   display: inline-flex;
   align-items: center;
